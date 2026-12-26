@@ -1,35 +1,38 @@
 /* Main portfolio page. Game pages, 404, stats and work/ builds still use styles.css. */
 :root {
-  --bg: #fafaf8;
-  --surface: #ffffff;
-  --text: #1a1a1a;
-  --muted: #5c5c5c;
-  --faint: #8a8a8a;
-  --line: #e7e5e0;
-  --accent: #2f5bea;
-  --accent-soft: #eef2ff;
-  --green: #15803d;
+  /* Warm paper & ink, one terracotta accent */
+  --bg: #f4efe6;
+  --surface: #fbf8f2;
+  --text: #1e1a15;
+  --muted: #5d554a;
+  --faint: #8b8173;
+  --line: #e2d9cb;
+  --accent: #b5532b;
+  --accent-soft: #f2e1d3;
+  --green: #4f7a43;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .04);
+  --shadow: 0 1px 2px rgba(60, 40, 20, .05), 0 6px 20px rgba(60, 40, 20, .05);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111214;
-    --surface: #18191c;
-    --text: #ececec;
-    --muted: #a3a3a3;
-    --faint: #737373;
-    --line: #2a2b2f;
-    --accent: #7c9cff;
-    --accent-soft: #1d2340;
-    --green: #4ade80;
+    --bg: #161411;
+    --surface: #1e1b17;
+    --text: #ede5d8;
+    --muted: #ada291;
+    --faint: #7b7265;
+    --line: #2e2923;
+    --accent: #e0895c;
+    --accent-soft: #35231a;
+    --green: #9cc18a;
     --shadow: none;
   }
 }
 
 * { box-sizing: border-box; }
+.nav-links a, .card { --c: var(--accent); }
+::selection { background: var(--accent-soft); color: var(--text); }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -81,7 +84,7 @@ ul, ol { margin: 0; padding: 0; }
 .nav-ico .spark { fill: currentColor; stroke-width: 1; }
 .nav-links li a:hover .nav-ico { transform: rotate(-8deg) scale(1.08); }
 .nav-links a.active { background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--text); }
-.nav-links a.active .nav-ico { background: var(--c); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 40%, transparent); }
+.nav-links a.active .nav-ico { background: var(--c); color: var(--surface); box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 40%, transparent); }
 .nav-links a.active .nav-ico .d { fill-opacity: .3; }
 .nav-links a:active .nav-ico { transform: scale(.9); }
 /* Small life in each icon while the drawer is open */
