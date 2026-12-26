@@ -7,19 +7,18 @@ const toggle = document.querySelector(".nav-toggle");
 const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+const setMenu = (open) => {
+  nav.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
   toggle.setAttribute("aria-expanded", open);
-});
-nav.querySelectorAll(".nav-links a").forEach((a) =>
-  a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 // Highlight the nav link for the section in view
-const links = new Map([...nav.querySelectorAll(".nav-links a")].map((a) => [a.hash.slice(1), a]));
+const links = new Map([...nav.querySelectorAll(".nav-links a[href^='#']")].map((a) => [a.hash.slice(1), a]));
 const spy = new IntersectionObserver(
   (entries) => {
     for (const e of entries) {
