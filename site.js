@@ -4,7 +4,11 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
 // Sticky nav border + mobile menu
 const nav = document.querySelector(".nav");
 const toggle = document.querySelector(".nav-toggle");
-const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+const onScroll = () => {
+  nav.classList.toggle("scrolled", scrollY > 8);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  nav.style.setProperty("--p", max > 0 ? Math.min(scrollY / max, 1) : 0);
+};
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 const setMenu = (open) => {
@@ -14,6 +18,7 @@ const setMenu = (open) => {
   toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 };
 toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.querySelector(".nav-scrim").addEventListener("click", () => setMenu(false));
 nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
@@ -31,9 +36,32 @@ const spy = new IntersectionObserver(
 );
 links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
+// Index list children so they cascade in one after another
+document.querySelectorAll(".stagger").forEach((list) =>
+  [...list.children].forEach((el, i) => el.style.setProperty("--i", i))
+);
+
+// Count numbers up from zero
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("[data-count]").forEach((el) => {
+  if (reduced) return;
+  const target = +el.dataset.count, start = performance.now() + 500, dur = 1200;
+  const tick = (now) => {
+    const t = Math.min(Math.max((now - start) / dur, 0), 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  el.textContent = "0";
+  requestAnimationFrame(tick);
+});
+
 // Fade sections in on first view
 const reveal = new IntersectionObserver(
-  (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } }),
+  (entries) => entries.forEach((e) => { if (e.isIntersecting) {
+    e.target.classList.add("in");
+    setTimeout(() => e.target.classList.add("done"), 1800);
+    reveal.unobserve(e.target);
+  } }),
   { threshold: 0.08 }
 );
 document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
