@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=6" />
   <!-- Umami analytics (cookieless) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="95001d0a-5658-4602-acd8-d618714c005c" data-domains="jameson-hub.github.io"></script>
 </head>
@@ -231,26 +231,26 @@
         </div>
 
         <h3 class="subhead">iOS apps on the App Store</h3>
-        <div class="cards stagger">
-          <article class="card app">
+        <div class="cards stagger carousel">
+          <article class="card app" style="--c:#3b82f6">
             <img class="app-icon" src="assets/apps/ping.jpg" alt="Ping app icon" />
             <div>
               <p class="status">● Live</p>
               <h3>Ping</h3>
               <p>Location sharing for a small circle you trust: everyone on one map, with the chat in the same place.</p>
-              <a class="inline-link" href="https://apps.apple.com/us/app/ping-chats-locations/id6805830044" target="_blank" rel="noopener" data-umami-event="app-store" data-umami-event-app="ping">App Store ↗</a>
+              <a class="inline-link cta-link" href="https://apps.apple.com/us/app/ping-chats-locations/id6805830044" target="_blank" rel="noopener" data-umami-event="app-store" data-umami-event-app="ping">App Store ↗</a>
             </div>
           </article>
-          <article class="card app">
+          <article class="card app" style="--c:#dc2626">
             <img class="app-icon" src="assets/apps/all-asian-recipes.jpg" alt="All Asian Recipes app icon" />
             <div>
               <p class="status">● Live</p>
               <h3>All Asian Recipes</h3>
               <p>170 recipes across nine Asian cuisines. One payment, no account, no ads, works offline.</p>
-              <a class="inline-link" href="https://apps.apple.com/us/app/all-asian-recipes/id6806809140" target="_blank" rel="noopener" data-umami-event="app-store" data-umami-event-app="all-asian-recipes">App Store ↗</a>
+              <a class="inline-link cta-link" href="https://apps.apple.com/us/app/all-asian-recipes/id6806809140" target="_blank" rel="noopener" data-umami-event="app-store" data-umami-event-app="all-asian-recipes">App Store ↗</a>
             </div>
           </article>
-          <article class="card app">
+          <article class="card app" style="--c:#8b5cf6">
             <span class="app-icon placeholder" aria-hidden="true">M</span>
             <div>
               <p class="status soon">In development</p>
@@ -261,57 +261,57 @@
         </div>
 
         <h3 class="subhead">Web apps you can try</h3>
-        <div class="cards stagger">
-          <article class="card project">
+        <div class="cards stagger carousel">
+          <article class="card project" style="--c:#8b5cf6">
             <a class="project-shot" href="https://taskflow.bagainjameson.workers.dev" target="_blank" rel="noopener" data-umami-event="mini-open" data-umami-event-app="taskflow"><img src="assets/mini/taskflow.jpg" alt="TaskFlow app preview" loading="lazy" /></a>
             <div class="project-body">
               <p class="card-label">Full-stack · auth · roles</p>
               <h3>TaskFlow</h3>
               <p>Kanban board with sign-in and admin, manager and member roles enforced on the server, plus an activity log and comments. Tested and deployed by CI on every push.</p>
-              <a class="inline-link" href="https://taskflow.bagainjameson.workers.dev" target="_blank" rel="noopener" data-umami-event="mini-open" data-umami-event-app="taskflow">Open app ↗</a>
               <ul class="tags"><li>TypeScript</li><li>Cloudflare D1</li><li>CI/CD</li></ul>
+              <a class="inline-link cta-link" href="https://taskflow.bagainjameson.workers.dev" target="_blank" rel="noopener" data-umami-event="mini-open" data-umami-event-app="taskflow">Open app ↗</a>
             </div>
           </article>
-          <article class="card project">
+          <article class="card project" style="--c:#0ea5e9">
             <a class="project-shot" href="mini/weather/index.html" data-umami-event="mini-open" data-umami-event-app="weather"><img src="assets/mini/weather.jpg" alt="Weather app preview" loading="lazy" /></a>
             <div class="project-body">
               <p class="card-label">Live data · REST API</p>
               <h3>Weather</h3>
               <p>City search with autocomplete, current conditions, the next 24 hours and a 7-day forecast from a public API.</p>
-              <a class="inline-link" href="mini/weather/index.html" data-umami-event="mini-open" data-umami-event-app="weather">Open app →</a>
               <ul class="tags"><li>JavaScript</li><li>REST API</li><li>Geolocation</li></ul>
+              <a class="inline-link cta-link" href="mini/weather/index.html" data-umami-event="mini-open" data-umami-event-app="weather">Open app →</a>
             </div>
           </article>
-          <article class="card project">
+          <article class="card project" style="--c:#10b981">
             <a class="project-shot" href="mini/expenses/index.html" data-umami-event="mini-open" data-umami-event-app="expenses"><img src="assets/mini/expenses.jpg" alt="Expense Tracker app preview" loading="lazy" /></a>
             <div class="project-body">
               <p class="card-label">CRUD · charts · CSV</p>
               <h3>Expense Tracker</h3>
               <p>Add, edit and delete expenses with monthly totals, a category breakdown, a daily chart and CSV export.</p>
-              <a class="inline-link" href="mini/expenses/index.html" data-umami-event="mini-open" data-umami-event-app="expenses">Open app →</a>
               <ul class="tags"><li>JavaScript</li><li>CRUD</li><li>Charts</li></ul>
+              <a class="inline-link cta-link" href="mini/expenses/index.html" data-umami-event="mini-open" data-umami-event-app="expenses">Open app →</a>
             </div>
           </article>
         </div>
 
         <h3 class="subhead">Design to code</h3>
-        <div class="cards cards-2 stagger">
-          <article class="card project">
+        <div class="cards cards-2 stagger carousel">
+          <article class="card project" style="--c:#f43f5e">
             <a class="project-shot" href="work/meridian/index.html"><img src="assets/builds/meridian.jpg" alt="Meridian build preview" loading="lazy" /></a>
             <div class="project-body">
               <p class="card-label">SaaS landing page · 1440 / 834 / 390</p>
               <h3>Meridian</h3>
               <p>Figma Community design by Alex Mërović, rebuilt by hand in HTML and CSS and responsive at every size.</p>
-              <a class="inline-link" href="work/meridian/index.html" data-umami-event="build-open" data-umami-event-build="meridian">View live build →</a>
+              <a class="inline-link cta-link" href="work/meridian/index.html" data-umami-event="build-open" data-umami-event-build="meridian">View live build →</a>
             </div>
           </article>
-          <article class="card project">
+          <article class="card project" style="--c:#f59e0b">
             <a class="project-shot" href="work/product-details/index.html"><img src="assets/builds/product-details.jpg" alt="Product Details build preview" loading="lazy" /></a>
             <div class="project-body">
               <p class="card-label">E-commerce product page · 1440 / 375</p>
               <h3>Product Details</h3>
               <p>Responsive product page from a Figma Community design, rebuilt by hand in HTML and CSS.</p>
-              <a class="inline-link" href="work/product-details/index.html" data-umami-event="build-open" data-umami-event-build="product-details">View live build →</a>
+              <a class="inline-link cta-link" href="work/product-details/index.html" data-umami-event="build-open" data-umami-event-build="product-details">View live build →</a>
             </div>
           </article>
         </div>
@@ -394,6 +394,6 @@
     </div>
   </footer>
 
-  <script src="site.js"></script>
+  <script src="site.js?v=6"></script>
 </body>
 </html>

@@ -55,6 +55,29 @@ document.querySelectorAll("[data-count]").forEach((el) => {
   requestAnimationFrame(tick);
 });
 
+// Dot indicators for the swipeable project rows (phones only)
+document.querySelectorAll(".carousel").forEach((row) => {
+  const cards = [...row.children];
+  if (cards.length < 2) return;
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  cards.forEach((card, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Show card ${i + 1} of ${cards.length}`);
+    b.addEventListener("click", () => row.scrollTo({ left: card.offsetLeft - row.offsetLeft - 20, behavior: "smooth" }));
+    dots.append(b);
+  });
+  row.after(dots);
+  const sync = () => {
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    const i = Math.min(Math.round(row.scrollLeft / step), cards.length - 1);
+    [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+  };
+  row.addEventListener("scroll", sync, { passive: true });
+  sync();
+});
+
 // Fade sections in on first view
 const reveal = new IntersectionObserver(
   (entries) => entries.forEach((e) => { if (e.isIntersecting) {

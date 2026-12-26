@@ -190,9 +190,29 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Project cards with image */
 .project { padding: 0; overflow: hidden; }
-.project-shot { display: block; aspect-ratio: 16 / 10; background: var(--line); overflow: hidden; border-bottom: 1px solid var(--line); }
-.project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s; }
-.project:hover .project-shot img { transform: scale(1.03); }
+/* Screenshot framed as a small browser window on a tinted backdrop */
+.project-shot {
+  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  padding: 18px 18px 0;
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c, var(--accent)) 30%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c, var(--accent)) 14%, var(--surface)), var(--surface));
+  border-bottom: 1px solid var(--line);
+}
+.project-shot::before {
+  content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 16px; z-index: 1;
+  border-radius: 9px 9px 0 0; background: color-mix(in srgb, var(--surface) 85%, #000);
+  background-image: radial-gradient(circle, #ff5f57 2.5px, transparent 3px), radial-gradient(circle, #febc2e 2.5px, transparent 3px), radial-gradient(circle, #28c840 2.5px, transparent 3px);
+  background-size: 12px 16px; background-repeat: no-repeat; background-position: 8px 0, 20px 0, 32px 0;
+}
+.project-shot img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top;
+  padding-top: 16px; border-radius: 9px 9px 0 0;
+  box-shadow: 0 -2px 0 0 color-mix(in srgb, var(--surface) 85%, #000), 0 12px 32px rgba(0, 0, 0, .25);
+  transition: transform .5s var(--ease, ease);
+  transform-origin: top center;
+}
+.project:hover .project-shot img { transform: translateY(-3px) scale(1.015); }
 .project-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
 .subhead { font-size: 15px; font-weight: 600; color: var(--muted); margin: 48px 0 16px; }
 .subhead:first-of-type { margin-top: 0; }
@@ -200,6 +220,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Apps */
 .app { flex-direction: row; gap: 18px; align-items: flex-start; }
+.app-icon { box-shadow: 0 8px 20px color-mix(in srgb, var(--c, #000) 30%, transparent); }
 .app-icon { width: 72px; height: 72px; border-radius: 18px; flex: none; border: 1px solid var(--line); }
 .app-icon.placeholder { background: linear-gradient(135deg, var(--accent-soft), var(--line)); display: grid; place-items: center; color: var(--faint); font-size: 26px; font-weight: 600; }
 .app > div { display: flex; flex-direction: column; flex: 1; min-height: 100%; }
@@ -238,6 +259,7 @@ ul, ol { margin: 0; padding: 0; }
 .form-status.err { color: #dc2626; }
 
 /* Footer */
+.dots { display: none; }
 .footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 14px; color: var(--faint); }
 .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .footer nav { display: flex; gap: 20px; }
@@ -356,5 +378,41 @@ ul, ol { margin: 0; padding: 0; }
   .quick-facts div { padding: 14px; }
   .section { padding: 64px 0; }
   .job { grid-template-columns: 1fr; gap: 6px; }
+
+  /* Project rows become swipeable carousels with a peek of the next card */
+  .carousel {
+    display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    margin-inline: -20px; padding: 8px 20px 12px;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel > .card { flex: 0 0 84%; scroll-snap-align: start; }
+  .carousel > .card:only-child { flex-basis: 100%; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .3s var(--ease), background .3s; }
+  .dots button.on { width: 22px; background: var(--accent); }
+  .subhead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 40px; }
+  .subhead::after { content: "Swipe →"; font: 500 12px var(--mono); color: var(--faint); }
+
+  /* Card layout on phones */
+  .project-shot { padding: 14px 14px 0; }
+  .project-shot::before { left: 14px; right: 14px; top: 14px; }
+  .project-body { padding: 18px 18px 18px; }
+  .card .card-label { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--c, var(--accent)); }
+  .card h3 { font-size: 18px; }
+  .app { flex-direction: column; gap: 14px; padding: 20px; }
+  .app-icon { width: 60px; height: 60px; border-radius: 15px; }
+  .app .status { margin-bottom: 2px; }
+  .app > div { min-height: 0; }
+  .cta-link {
+    justify-content: center; margin-top: 16px; padding: 12px; border-radius: 11px;
+    background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
+    color: var(--c, var(--accent)); font-weight: 600;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 28%, transparent);
+  }
+  .cta-link:hover { text-decoration: none; }
+  .app > div .cta-link { margin-top: auto; }
+  .app > div p:last-of-type { margin-bottom: 16px; }
   .skill-row { grid-template-columns: 1fr; gap: 4px; }
 }
